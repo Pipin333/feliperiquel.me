@@ -1,6 +1,7 @@
 ---
 // src/components/Footer.astro
 import Icon from './Icon.astro';
+import { GOOGLE_PROFILES, MASTER_CV_PDF } from '../data/credentials';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -31,6 +32,23 @@ const currentYear = new Date().getFullYear();
         </a>
         <a href="/proyectos" class="hover:text-white transition-colors">Proyectos</a>
         <a href="/sobre-mi" class="hover:text-white transition-colors">Sobre mí</a>
+        <a href={MASTER_CV_PDF.href} download={MASTER_CV_PDF.downloadName} class="hover:text-white transition-colors">CV PDF</a>
+        <a
+          href={GOOGLE_PROFILES.googleSkills.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Google Skills
+        </a>
+        <a
+          href={GOOGLE_PROFILES.credly.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-white transition-colors"
+        >
+          Credly
+        </a>
         <a href="/#contacto" class="hover:text-white transition-colors">Contacto</a>
         <a
           href="https://github.com/Pipin333"

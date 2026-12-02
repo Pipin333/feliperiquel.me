@@ -129,6 +129,7 @@ El repositorio utiliza una topología de ramas estructurada con integración en 
 │   │   ├── Footer.astro          # Navegación, políticas y enlaces de pie de página
 │   │   └── Icon.astro            # Renderizador en build-time de íconos SVG (Bootstrap Icons)
 │   ├── data/
+│   │   ├── credentials.ts        # Credenciales verificadas Google Cloud, Credly y enlaces de CV maestro
 │   │   ├── estudia-content.html  # Contenido curricular y simuladores del hub estudIA
 │   │   ├── projects.ts           # Catálogo tipado de proyectos y casos de estudio
 │   │   └── tools.ts              # Catálogo tipado de herramientas y specs del Lab

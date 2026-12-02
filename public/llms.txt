@@ -6,7 +6,9 @@
 - Profesión: Ingeniero Civil en Informática (UNAB)
 - [Sitio web](https://feliperiquel.me): portafolio y laboratorio interactivo.
 - [Currículum Vitae](https://feliperiquel.me/cv): versión web estructurada y personalizable para reclutadores.
-- [Descargar CV en PDF](https://feliperiquel.me/cv-felipe-riquelme.pdf): documento vectorial de alta fidelidad.
+- [Descargar CV Maestro en PDF](https://feliperiquel.me/cv-felipe-riquelme.pdf): documento vectorial de alta fidelidad (Dic. 2026).
+- [Google Cloud Skills](https://www.skills.google/public_profiles/7f70f56d-d424-416a-b5eb-fb43c4c79ab5): perfil público con ruta completada *Generative AI Leader* (Nov. 2026).
+- [Credly Insignias](https://www.credly.com/users/felipe-riquelme.467a7c6d): insignias verificadas incluyendo *Engineer AI Agents with Agent Development Kit (ADK)* (Skill Badge, Nov. 2026).
 - [GitHub](https://github.com/Pipin333): repositorios open source.
 - [LinkedIn](https://linkedin.com/in/friquelmes): perfil profesional.
 - Correo: feliperiquelme34@gmail.com / f.riquelmesalvo@uandresbello.edu

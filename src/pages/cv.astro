@@ -1,6 +1,12 @@
 ---
 // src/pages/cv.astro
 import Layout from '../layouts/Layout.astro';
+import {
+  CONTINUING_EDUCATION,
+  GOOGLE_CREDENTIALS,
+  GOOGLE_PROFILES,
+  MASTER_CV_PDF
+} from '../data/credentials';
 
 const pageTitle = "Currículum Vitae | Felipe Riquelme - Ingeniero Civil en Informática";
 const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ingeniero Civil en Informática especializado en desarrollo backend, algoritmos de optimización continua, computación científica y sistemas distribuidos. Formato profesional optimizado para lectura y exportación personalizable.";
@@ -56,8 +62,8 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
 
         <!-- Direct PDF Download (Master Official PDF) -->
         <a
-          href="/cv-felipe-riquelme.pdf"
-          download="CV-Felipe-Riquelme-Salvo.pdf"
+          href={MASTER_CV_PDF.href}
+          download={MASTER_CV_PDF.downloadName}
           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-tech font-mono text-xs font-bold text-telemetry-dark bg-telemetry hover:bg-telemetry-hover shadow-glow-cyan transition-all duration-140 hover:-translate-y-0.5"
           title="Usa 'Imprimir / PDF' para guardar tu vista filtrada personalizada, o descarga el PDF oficial consolidado aquí"
         >
@@ -204,6 +210,10 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
                 <span class="text-slate-200">Resumen Profesional</span>
               </label>
               <label class="flex items-center gap-2 p-1 rounded bg-canvas-surface/70 border border-canvas-border hover:border-telemetry/40 cursor-pointer">
+                <input type="checkbox" class="cv-checkbox accent-telemetry w-3.5 h-3.5" data-target="sec-credenciales" checked />
+                <span class="text-slate-200">Credenciales Google & Cursos</span>
+              </label>
+              <label class="flex items-center gap-2 p-1 rounded bg-canvas-surface/70 border border-canvas-border hover:border-telemetry/40 cursor-pointer">
                 <input type="checkbox" class="cv-checkbox accent-telemetry w-3.5 h-3.5" data-target="exp-jej" checked />
                 <span class="text-slate-200">J.E.J. Ingeniería <span class="text-[10px] font-mono text-slate-400">(Soluciones Digitales)</span></span>
               </label>
@@ -275,6 +285,14 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
             <a href="https://github.com/Pipin333" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-telemetry transition-colors underline decoration-slate-600 underline-offset-2">
               github.com/Pipin333
             </a>
+            <span class="text-canvas-border">|</span>
+            <a href={GOOGLE_PROFILES.googleSkills.url} target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-telemetry transition-colors underline decoration-slate-600 underline-offset-2">
+              Google Skills: Perfil Público
+            </a>
+            <span class="text-canvas-border">|</span>
+            <a href={GOOGLE_PROFILES.credly.url} target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-telemetry transition-colors underline decoration-slate-600 underline-offset-2">
+              Credly: Insignias
+            </a>
           </div>
         </header>
 
@@ -287,6 +305,40 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans text-justify">
             Estudiante de Ingeniería Civil Informática (UNAB) con sólida preparación práctica en desarrollo backend con Python, computación científica de alto rendimiento (HPC), optimización continua y arquitectura de sistemas distribuidos. Creador de proyectos de optimización algorítmica y metaheurísticas (<strong class="text-white font-semibold">AD-BSA</strong>), streaming concurrente en tiempo real (<strong class="text-white font-semibold">Toodles</strong>) y plataformas web con pipelines ETL. Experiencia demostrada en la industria formulando especificaciones técnicas estructuradas y matrices de lógica de negocio en <strong class="text-white font-semibold">J.E.J. Ingeniería</strong>, así como liderazgo de equipos de hasta 12 colaboradores bajo alta demanda operativa en <strong class="text-white font-semibold">Dunkin' Chile</strong>. Orientado al código limpio, observabilidad, rigor analítico y testing en terreno.
           </p>
+        </section>
+
+        <!-- 2B. CREDENCIALES GOOGLE CLOUD & FORMACION CONTINUA -->
+        <section id="sec-credenciales" class="cv-item mb-7" data-cv-item="sec-credenciales" aria-labelledby="heading-credenciales">
+          <h2 id="heading-credenciales" class="section-title text-sm font-mono font-bold text-white uppercase tracking-wider mb-2 flex items-center gap-2">
+            <span class="text-telemetry font-mono">&gt;</span> Credenciales Google Cloud & Formación Continua
+          </h2>
+          <div class="w-full h-px bg-canvas-border mb-3"></div>
+          <ul class="list-disc list-outside pl-4 space-y-1.5 text-xs text-slate-300 font-sans leading-relaxed">
+            {GOOGLE_CREDENTIALS.map((cred) => (
+              <li>
+                <strong class="text-white">{cred.title}</strong>{' '}
+                (<span class="font-mono text-[11px] text-telemetry">{cred.kind}, {cred.issuer}, {cred.date}</span>):{' '}
+                {cred.summary}{' '}
+                <a
+                  href={cred.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-telemetry underline decoration-telemetry/40 hover:text-white font-mono text-[11px]"
+                >
+                  Ver en {cred.platform}
+                </a>
+              </li>
+            ))}
+            <li>
+              <strong class="text-white">Formación complementaria:</strong>{' '}
+              {CONTINUING_EDUCATION.map((course, idx) => (
+                <>
+                  {idx > 0 && ' | '}
+                  {course.title} ({course.issuer}, {course.year})
+                </>
+              ))}
+            </li>
+          </ul>
         </section>
 
         <!-- 3. EXPERIENCIA LABORAL -->
@@ -531,15 +583,15 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
           <div class="space-y-2 text-xs font-sans text-slate-300 leading-relaxed">
             <div>
               <strong class="text-white font-mono">Lenguajes de Programación:</strong>
-              <span class="text-slate-300"> Python 3.11+ (Avanzado: NumPy, SciPy, Asyncio, Pytest), JavaScript (ES6+), TypeScript, SQL (PostgreSQL), Kotlin, HTML5/CSS3.</span>
+              <span class="text-slate-300"> Python 3.11+ (Avanzado: NumPy, SciPy, Asyncio, Pydantic, Pytest), JavaScript (ES6+), TypeScript, SQL (PostgreSQL), Kotlin, HTML5/CSS3.</span>
             </div>
             <div>
               <strong class="text-white font-mono">Algoritmos, Computación & Datos:</strong>
               <span class="text-slate-300"> Metaheurísticas (DE, L-SHADE, CMA-ES, PSO), Programación Dinámica (Knapsack DP), Vectorización Matricial, Estadística No Paramétrica (Wilcoxon, Friedman), Web Scraping (Playwright Stealth, BeautifulSoup4), Pipelines ETL, High-Performance Computing (HPC).</span>
             </div>
             <div>
-              <strong class="text-white font-mono">Infraestructura, DevOps & Cloud:</strong>
-              <span class="text-slate-300"> Linux (Ubuntu Server), Docker, PostgreSQL, Supabase, Firebase RTDB, SQLAlchemy ORM, Oracle Cloud Infrastructure (ARM64), Git, GitHub Actions (CI/CD Paralelo), Vercel.</span>
+              <strong class="text-white font-mono">Cloud, IA & DevOps:</strong>
+              <span class="text-slate-300"> Google Cloud (Vertex AI, Google ADK, Gemini API, Google Calendar OAuth 2.0), Linux (Ubuntu Server), Docker, PostgreSQL, Supabase, Firebase RTDB, SQLAlchemy ORM, Oracle Cloud Infrastructure (ARM64), Git, GitHub Actions (CI/CD Paralelo), Vercel.</span>
             </div>
             <div>
               <strong class="text-white font-mono">Frameworks & Ecosistema Web:</strong>
@@ -547,7 +599,7 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
             </div>
             <div>
               <strong class="text-white font-mono">Idiomas & Certificaciones:</strong>
-              <span class="text-slate-300"> Español (Nativo) | Inglés: C1 Avanzado (Fluidez técnica y conversacional) | Fundamentos de IA & Machine Learning (LinkedIn Learning, 2025) | Habilidades de Liderazgo y Resolución de Conflictos (SENCE, 2025).</span>
+              <span class="text-slate-300"> Español (Nativo) | Inglés: C1 Avanzado | Google Cloud (ADK Skill Badge & Generative AI Leader, Nov. 2026) | Fundamentos de IA & Machine Learning (LinkedIn Learning, 2025) | Liderazgo y Resolución de Conflictos (SENCE, 2025).</span>
             </div>
           </div>
         </section>
@@ -560,17 +612,17 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
             ¿Deseas guardar o compartir este currículum?
           </h3>
           <p class="text-xs text-slate-400 font-sans">
-            El archivo PDF oficial consolidado pesa 8.7 KB y está optimizado para compatibilidad ATS. Para guardar tu selección filtrada actual, utiliza el botón "Imprimir / PDF" superior.
+            El archivo PDF maestro oficial ({MASTER_CV_PDF.updatedLabel}) pesa {MASTER_CV_PDF.sizeLabel} y está optimizado para compatibilidad ATS. Para guardar tu selección filtrada actual, utiliza el botón "Imprimir / PDF" superior.
           </p>
         </div>
         <div class="flex items-center gap-3 flex-shrink-0 w-full sm:w-auto">
           <a
-            href="/cv-felipe-riquelme.pdf"
-            download="CV-Felipe-Riquelme-Salvo.pdf"
+            href={MASTER_CV_PDF.href}
+            download={MASTER_CV_PDF.downloadName}
             class="w-full sm:w-auto text-center px-4 py-2 rounded-tech font-mono text-xs font-bold text-telemetry-dark bg-telemetry hover:bg-telemetry-hover shadow-glow-cyan transition-all"
             title="Usa 'Imprimir / PDF' para guardar tu vista filtrada personalizada, o descarga el PDF oficial consolidado aquí"
           >
-            Descargar PDF Oficial (8.7 KB)
+            Descargar PDF Oficial ({MASTER_CV_PDF.sizeLabel})
           </a>
         </div>
       </aside>
@@ -698,6 +750,7 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
   const presets: Record<string, string[]> = {
     'one-page': [
       'sec-resumen',
+      'sec-credenciales',
       'exp-jej',
       'exp-dunkin',
       'sec-educacion',
@@ -708,6 +761,7 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
     ],
     'backend': [
       'sec-resumen',
+      'sec-credenciales',
       'exp-jej',
       'exp-dunkin',
       'sec-educacion',
@@ -719,6 +773,7 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
     ],
     'fullstack': [
       'sec-resumen',
+      'sec-credenciales',
       'exp-jej',
       'exp-dunkin',
       'sec-educacion',
@@ -730,6 +785,7 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
     ],
     'all': [
       'sec-resumen',
+      'sec-credenciales',
       'exp-jej',
       'exp-dunkin',
       'sec-educacion',
@@ -855,10 +911,14 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
 
   // Build plain text dynamically from active items
   function buildSelectedPlainText(): string {
-    let text = `FELIPE SEBASTIÁN RIQUELME SALVO\nSantiago, Chile | feliperiquelme34@gmail.com | +56 9 7520 0121 | feliperiquel.me | linkedin.com/in/friquelmes | github.com/Pipin333\nInglés: C1 (Avanzado)\n\n`;
+    let text = `FELIPE SEBASTIÁN RIQUELME SALVO\nSantiago, Chile | feliperiquelme34@gmail.com | +56 9 7520 0121 | feliperiquel.me | linkedin.com/in/friquelmes | github.com/Pipin333\nGoogle Skills: https://www.skills.google/public_profiles/7f70f56d-d424-416a-b5eb-fb43c4c79ab5 | Credly: https://www.credly.com/users/felipe-riquelme.467a7c6d\nInglés: C1 (Avanzado)\n\n`;
 
     if (isVisible('sec-resumen')) {
       text += `RESUMEN PROFESIONAL\nEstudiante de Ingeniería Civil Informática (UNAB) con sólida preparación práctica en desarrollo backend con Python, computación científica de alto rendimiento (HPC), optimización continua y arquitectura de sistemas distribuidos. Creador de proyectos de optimización algorítmica y metaheurísticas (AD-BSA), streaming concurrente en tiempo real (Toodles) y plataformas web con pipelines ETL. Experiencia demostrada en la industria formulando especificaciones técnicas estructuradas y matrices de lógica de negocio en J.E.J. Ingeniería, así como liderazgo de equipos de hasta 12 colaboradores bajo alta demanda operativa en Dunkin' Chile. Orientado al código limpio, observabilidad, rigor analítico y testing en terreno.\n\n`;
+    }
+
+    if (isVisible('sec-credenciales')) {
+      text += `CREDENCIALES GOOGLE CLOUD & FORMACIÓN CONTINUA\n- Engineer AI Agents with Agent Development Kit (ADK) (Skill Badge, Google Cloud / Credly, Nov. 2026): Construcción y configuración de agentes con grounding (Google Search) y esquemas estructurados Pydantic en Vertex AI / Agent Platform.\n- Generative AI Leader (Ruta completada, Google Cloud Skills, Nov. 2026): Fundamentos, arquitectura, gobernanza y adopción estratégica de soluciones de IA generativa en Google Cloud.\n- Formación complementaria: Fundamentos de IA & Machine Learning (LinkedIn Learning, 2025) | Habilidades de Liderazgo y Resolución de Conflictos (SENCE, 2025).\n\n`;
     }
 
     const hasJej = isVisible('exp-jej');
@@ -905,7 +965,7 @@ const pageDescription = "Currículum Vitae oficial de Felipe Riquelme Salvo. Ing
     }
 
     if (isVisible('sec-habilidades')) {
-      text += `HABILIDADES TÉCNICAS\n- Lenguajes: Python 3.11+ (Avanzado: NumPy, SciPy, Asyncio, Pytest), JavaScript (ES6+), TypeScript, SQL (PostgreSQL), Kotlin, HTML5/CSS3.\n- Algoritmos, Computación & Datos: Metaheurísticas (DE, L-SHADE, CMA-ES, PSO), Programación Dinámica, Vectorización Matricial, Estadística No Paramétrica, Web Scraping (Playwright Stealth), Pipelines ETL, HPC.\n- Cloud & DevOps: Linux (Ubuntu Server), Docker, PostgreSQL, Supabase, Firebase RTDB, SQLAlchemy ORM, Oracle Cloud (ARM64), Git, GitHub Actions, Vercel.\n- Frameworks Web: Astro 5, React / Next.js, Tailwind CSS, FastAPI, Node.js, Web Audio API, Cloudflare Durable Objects.\n- Idiomas: Español (Nativo) | Inglés: C1 Avanzado.\n- Certificaciones: Fundamentos de IA & Machine Learning (LinkedIn Learning, 2025) | Liderazgo y Resolución de Conflictos (SENCE, 2025).`;
+      text += `HABILIDADES TÉCNICAS\n- Lenguajes: Python 3.11+ (Avanzado: NumPy, SciPy, Asyncio, Pydantic, Pytest), JavaScript (ES6+), TypeScript, SQL (PostgreSQL), Kotlin, HTML5/CSS3.\n- Algoritmos, Computación & Datos: Metaheurísticas (DE, L-SHADE, CMA-ES, PSO), Programación Dinámica, Vectorización Matricial, Estadística No Paramétrica, Web Scraping (Playwright Stealth), Pipelines ETL, HPC.\n- Cloud, IA & DevOps: Google Cloud (Vertex AI, Google ADK, Gemini API, Google Calendar OAuth 2.0), Linux (Ubuntu Server), Docker, PostgreSQL, Supabase, Firebase RTDB, SQLAlchemy ORM, Oracle Cloud (ARM64), Git, GitHub Actions, Vercel.\n- Frameworks Web: Astro 5, React / Next.js, Tailwind CSS, FastAPI, Node.js, Web Audio API, Cloudflare Durable Objects.\n- Idiomas: Español (Nativo) | Inglés: C1 Avanzado.\n- Certificaciones: Google Cloud (ADK Skill Badge & Generative AI Leader, Nov. 2026) | Fundamentos de IA & Machine Learning (LinkedIn Learning, 2025) | Liderazgo y Resolución de Conflictos (SENCE, 2025).`;
     }
 
     return text.trim();

@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import DynamicDock from '../components/DynamicDock.astro';
 import { ClientRouter } from 'astro:transitions';
+import { GOOGLE_PROFILES } from '../data/credentials';
 
 interface Props {
   title?: string;
@@ -33,12 +34,20 @@ const jsonLd = {
       "jobTitle": "Ingeniero Civil en Informática",
       "url": siteOrigin,
       "image": `${siteOrigin}/og-image.png`,
-      "sameAs": ["https://github.com/Pipin333", "https://linkedin.com/in/friquelmes"],
+      "sameAs": [
+        "https://github.com/Pipin333",
+        "https://linkedin.com/in/friquelmes",
+        GOOGLE_PROFILES.googleSkills.url,
+        GOOGLE_PROFILES.credly.url
+      ],
       "knowsAbout": [
         "Ingeniería de software",
         "Web Audio API",
         "Procesamiento digital de señales",
         "Sistemas de recomendación",
+        "Google Cloud",
+        "Google ADK",
+        "Vertex AI",
         "Docker",
         "TypeScript",
         "Python"
